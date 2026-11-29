@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>To Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="text" id="cari" placeholder="Cari tugas" aria-label="Cari tugas" autocomplete="off">
+    </label>
+
+    <div class="titlebar">
+      <div class="brand">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
+        <div>
+          <h1 class="logo" aria-label="To Do List"><span class="lg-a" aria-hidden="true">To Do</span><span class="lg-b" aria-hidden="true">L<i>!</i>st</span></h1>
+          <p class="crumb" id="tanggal"></p>
+        </div>
+      </div>
+      <button type="button" class="btn-create" id="btn-tambah">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Tambah Tugas
+      </button>
+    </div>
+
+    <section class="tiles" aria-label="Ringkasan">
+      <div class="tile prog">
+        <div class="tile-top">
+          <span class="tile-label">Progres</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V10M10 19V5M16 19v-7M21 19H3"/></svg></span>
+        </div>
+        <div class="tile-num" id="s-pct"></div>
+        <div class="bar" role="progressbar" aria-label="Progres tugas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="s-bar"><span id="s-fill"></span></div>
+      </div>
+      <div class="tile ok">
+        <div class="tile-top">
+          <span class="tile-label">Selesai</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </div>
+        <div class="tile-num" id="s-done"></div>
+      </div>
+      <div class="tile open">
+        <div class="tile-top">
+          <span class="tile-label">Belum selesai</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        </div>
+        <div class="tile-num" id="s-open"></div>
+      </div>
+            <div class="tile late">
+        <div class="tile-top">
+          <span class="tile-label">Terlambat</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 4.2L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/></svg></span>
+        </div>
+        <div class="tile-num" id="s-late"></div>
+      </div>
+    </section>
+
+    <section class="remind" aria-label="Pengingat">
+      <div class="remind-head">
+        <span class="remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg></span>
+        <h2 class="remind-title">Pengingat</h2>
+      </div>
+      <div class="remind-cols">
+        <div class="remind-col">
+          <h3 class="remind-sub">Hari ini <span class="remind-count" id="rc-today" hidden></span></h3>
+          <ul class="remind-list" id="rl-today"></ul>
+          <p class="remind-msg" id="rm-today" hidden></p>
+        </div>
+        <div class="remind-col">
+          <h3 class="remind-sub">Besok <span class="remind-count" id="rc-tomorrow" hidden></span></h3>
+          <ul class="remind-list" id="rl-tomorrow"></ul>
+          <p class="remind-msg" id="rm-tomorrow" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Filter status tugas">
+          <button type="button" class="tab" role="tab" data-tab="all" aria-selected="true">Semua <span class="n" id="t-all"></span></button>
+          <button type="button" class="tab" role="tab" data-tab="done" aria-selected="false">Selesai <span class="n" id="t-done"></span></button>
+          <button type="button" class="tab" role="tab" data-tab="open" aria-selected="false">Belum Selesai <span class="n" id="t-open"></span></button>
+          <button type="button" class="tab" role="tab" data-tab="late" aria-selected="false">Terlambat <span class="n" id="t-late"></span></button>
+        </div>
+        <div class="tools">
+          <select id="rentang" class="range" aria-label="Filter tanggal">
+            <option value="all">Semua tanggal</option>
+            <option value="today">Hari ini</option>
+            <option value="yesterday">Kemarin</option>
+            <option value="thisweek">Minggu ini</option>
+          </select>
+          <button type="button" class="btn-export" id="btn-ekspor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+            Ekspor
+          </button>
+        </div>
+      </div>
+      <ul class="tasks" id="list"></ul>
+      <div class="empty" id="kosong" hidden></div>
+    </section>
+
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+        <form class="modal" id="form" autocomplete="off" novalidate role="dialog" aria-modal="true" aria-labelledby="modal-judul">
+      <h2 id="modal-judul">Tambah Tugas</h2>
+      <label class="field" for="f-teks">Nama tugas
+        <input type="text" id="f-teks" maxlength="200" placeholder="Apa yang mau dikerjakan?">
+        <span class="err" id="err-teks" role="alert" hidden></span>
+      </label>
+      <div class="row2">
+        <label class="field" for="f-tanggal">Tanggal
+          <input type="date" id="f-tanggal">
+          <span class="err" id="err-tanggal" role="alert" hidden></span>
+        </label>
+        <label class="field" for="f-prio">Prioritas
+          <select id="f-prio">
+            <option value="tinggi">Tinggi</option>
+            <option value="sedang" selected>Sedang</option>
+            <option value="rendah">Rendah</option>
+          </select>
+        </label>
+      </div>
+      <label class="field" for="f-kat">Kategori
+        <input type="text" id="f-kat" list="daftar-kategori" maxlength="24" placeholder="Mis. Kuliah">
+        <span class="err" id="err-kat" role="alert" hidden></span>
+        <datalist id="daftar-kategori"></datalist>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="btn-batal">Batal</button>
+        <button type="submit" class="btn-create">Simpan</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
